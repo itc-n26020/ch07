@@ -1,1 +1,74 @@
-aaaaaaa
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>わたしのおすすめスポット：サンエー浦添西海岸 PARCO CITY</title>
+  <meta name="description" content="沖縄県浦添市にある県内最大級のショッピングモール・サンエー浦添西海岸 PARCO CITYを紹介します。地図・動画・お問い合わせフォームつき。">
+
+  <!-- ★⑤ OGP：SNS や LINE でシェアされた時のカード。URL は https:// から全部書く -->
+  <meta property="og:title" content="わたしのおすすめスポット：サンエー浦添西海岸 PARCO CITY">
+  <meta property="og:description" content="沖縄県浦添市にある県内最大級のショッピングモール・サンエー浦添西海岸 PARCO CITYを紹介します。地図・動画・お問い合わせフォームつき。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.io">
+  <meta property="og:image" content="https://github.ioimages/ogp.jpg">
+  <meta property="og:site_name" content="わたしのおすすめスポット">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ★① スポットの名前と紹介文を、自分のおすすめの場所に変える -->
+  <header class="site-header">
+    <h1>わたしのおすすめスポット</h1>
+    <p>サンエー浦添西海岸 PARCO CITY（浦添市）</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>どんな場所？</h2>
+      <p>サンエー浦添西海岸 PARCO CITYは、約250店舗が集まる沖縄県内最大級のショッピングモールです。ファッションやグルメ、映画館まで何でもそろい、1日中楽しめます。特に2階のフードホールや屋外テラスから見える、西海岸のきれいな海と夕日がおすすめです。</p>
+    </section>
+
+    <section>
+      <h2>地図</h2>
+      <!-- ★② Google マップ →「共有」→「地図を埋め込む」→「HTML をコピー」して、ここに貼る -->
+      <div class="map">
+        <iframe src="https://google.com" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="サンエー浦添西海岸 PARCO CITYの地図"></iframe>
+      </div>
+    </section>
+
+    <section>
+      <h2>動画で見る</h2>
+      <!-- ★③ YouTube →「共有」→「埋め込む」→「コピー」して、ここに貼る -->
+      <div class="video">
+        <iframe width="560" height="315" src="https://youtube.com" title="サンエー浦添西海岸パルコシティを歩く" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="note">動画：サンエー浦添西海岸パルコシティ 紹介動画</p>
+    </section>
+
+    <section>
+      <h2>お問い合わせ</h2>
+      <!-- ★④ 03-form で作ったフォームを持ってきてOK -->
+      <form class="contact" action="thanks.html" method="get">
+        <label for="name">お名前</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">メッセージ</label>
+        <textarea id="message" name="message" rows="5"></textarea>
+
+        <button type="submit">送信する</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 わたしのおすすめスポット</small>
+  </footer>
+
+</body>
+</html>
