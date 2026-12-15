@@ -1,6 +1,7 @@
 :root {
-  --main-color: #0284c7;   /* 西海岸の海をイメージしたブルー */
-  --bg-color: #f0f9ff;     /* さわやかな薄い水色の背景 */
+  --main-color: #0284c7;
+  --dark-blue: #0369a1;
+  --bg-color: #f0f9ff;
   --text-color: #222222;
 }
 
@@ -8,12 +9,92 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: sans-serif;
+  font-family:
+    "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    Meiryo, sans-serif;
   line-height: 1.8;
   background: var(--bg-color);
   color: var(--text-color);
+}
+
+.site-nav {
+  background: #ffffff;
+  border-bottom: 2px solid var(--main-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-weight: bold;
+  color: var(--main-color);
+  text-decoration: none;
+  font-size: 1.1em;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.menu-btn {
+  display: none;
+  font-size: 1.5em;
+  color: var(--main-color);
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: bold;
+  font-size: 0.95em;
+}
+
+.nav-links a:hover {
+  color: var(--main-color);
+}
+
+@media (max-width: 640px) {
+  .menu-btn {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid #e0f2fe;
+  }
+  .menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
 }
 
 .site-header,
@@ -21,37 +102,82 @@ body {
   background: var(--main-color);
   color: #ffffff;
   text-align: center;
-  padding: 24px 16px;
+  padding: 28px 16px;
 }
+
 .site-header h1 {
   margin: 0;
 }
+
 .site-header p {
   margin: 4px 0 0;
 }
 
 .container {
-  max-width: 800px;
+  max-width: 960px;
   margin: 32px auto;
   padding: 0 16px;
 }
 
+.card-section {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
 h2 {
+  margin-top: 0;
   border-left: 6px solid var(--main-color);
   padding-left: 10px;
 }
 
-/* ===== 埋め込み（iframe）をレスポンシブにする ===== */
-/* ★⑥ width="600" のままだと、スマホで画面からはみ出す。幅は 100%、高さは比率で決める */
+.sub-heading {
+  margin-top: 32px;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg-color);
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  color: var(--dark-blue);
+  font-size: 1.1em;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.95em;
+}
+
+@media (max-width: 768px) {
+  .grid-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 .map iframe,
 .video iframe {
   display: block;
   width: 100%;
   height: auto;
 }
+
 .map iframe {
   aspect-ratio: 4 / 3;
 }
+
 .video iframe {
   aspect-ratio: 16 / 9;
 }
@@ -61,12 +187,12 @@ h2 {
   color: #666666;
 }
 
-/* ===== お問い合わせフォーム ===== */
 .contact label {
   display: block;
   margin-top: 12px;
   font-weight: bold;
 }
+
 .contact input,
 .contact textarea {
   width: 100%;
@@ -75,6 +201,14 @@ h2 {
   border: 1px solid #cccccc;
   border-radius: 4px;
 }
+
+.contact input:focus,
+.contact textarea:focus {
+  outline: none;
+  border-color: var(--main-color);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+}
+
 .contact button {
   margin-top: 16px;
   padding: 10px 32px;
@@ -84,4 +218,9 @@ h2 {
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.contact button:hover {
+  background: var(--dark-blue);
 }
